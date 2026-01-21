@@ -28,7 +28,7 @@ export default function MainHero() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="font-playfair text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-white"
             >
-              The most <span className="italic font-normal text-white/70 underline decoration-1 underline-offset-8">accurate</span> look at the Libyan black market.
+              The most <span className="italic font-normal text-white/70 underline decoration-1 underline-offset-8">accurate</span> Look at the official Libyan exchange rate.
             </motion.h2>
           </div>
 

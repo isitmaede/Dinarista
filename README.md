@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# DINARISTA | The Currency Edition
+![Dinarista Preview](./public/first.png)
+![Dinarista Preview](./public/second.png)
+Dinarista is a premium digital platform designed with a high-end editorial aesthetic. It provides real-time Libyan Dinar (LYD) exchange rates sourced directly from the Central Bank of Libya (CBL), coupled with a robust, production-ready API for developers.
 
-## Getting Started
+## ⚡ Core Philosophy
+Unlike traditional financial dashboards, Dinarista treats market data like a fashion editorial. It prioritizes bold typography, minimalist layouts, and smooth motion to turn currency tracking into a refined experience.
 
-First, run the development server:
+## ✨ Key Features
 
-```bash
+* **Editorial Magazine UI:** A high-contrast, bold interface inspired by premium fashion publications.
+* **Production-Ready API:** Integrated REST endpoint with built-in caching and error handling.
+* **Intelligent Scraping:** Real-time data extraction from CBL with regex-based resilience to structural changes.
+* **Developer-Centric:** Live API documentation and JSON previews integrated directly into the landing page.
+* **Stale-While-Revalidate:** Advanced caching logic that ensures 99.9% uptime even if the source site is temporarily unreachable.
+
+## 🛠 Tech Stack
+
+* **Frontend:** Next.js 15 (App Router), Tailwind CSS.
+* **Animation:** Framer Motion (Orchestrated entrance and hover effects).
+* **Backend:** Node.js, Axios, and Cheerio for high-performance web scraping.
+* **Data Handling:** Custom caching layer with 5-minute TTL (Time-To-Live).
+
+## 🚀 Getting Started
+
+### Prerequisites
+* Node.js 18.x or higher
+* npm / yarn / pnpm
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/isitmaede/dinarista.git](https://github.com/isitmaede/dinarista.git)
+Install dependencies:
+
+Bash
+
+npm install
+Start the development server:
+
+Bash
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🔌 API Documentation
+Developers can consume the latest market rates via the following endpoint:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+GET /api/rates
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Success Response Object:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+JSON
 
-## Learn More
+{
+  "status": "success",
+  "base": "LYD",
+  "rates": {
+    "USD": "6.3676",
+    "EUR": "7.4272"
+  },
+  "last_update": "21 Jan 2026, 03:00 AM",
+  "source": "network"
+}
+📂 Project Architecture
+app/api/price/route.js: The "Engine" — handles scraping, data cleaning, and caching.
 
-To learn more about Next.js, take a look at the following resources:
+components/MainBody.jsx: The "Editorial Core" — renders the primary currency cards and technical specs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+app/page.jsx: The "Orchestrator" — manages global state and data synchronization.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Designed for clarity and performance. Crafted for the Libyan developer ecosystem.

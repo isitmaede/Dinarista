@@ -126,8 +126,7 @@ export default function MainBody({ ratesData }) {
                 GET dinarista.vercel.app/api/price
               </div>
               <p className="text-sm text-white/40 leading-relaxed italic font-serif">
-                Integrate real-time Libyan market data directly into your
-                applications with our minimalist REST interface.
+                Integrate official CBL exchange rates into your app.
               </p>
             </div>
 
